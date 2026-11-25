@@ -8,7 +8,7 @@ namespace eCommerce.Host.Controllers
     [ApiController]
     public class PaymentController(IPaymentMethodService paymentMethodService) : ControllerBase
     {
-        [HttpGet("payment-methods")]
+        [HttpGet("methods")]
 
         public async Task<ActionResult<IEnumerable<GetPaymentMethod>>> GetPaymentMethods()
         {
