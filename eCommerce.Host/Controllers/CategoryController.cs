@@ -1,6 +1,7 @@
 ﻿using eCommerce.Application.DTOs.Category;
 using eCommerce.Application.DTOs.Product;
 using eCommerce.Application.Service.Interface;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace eCommerce.Host.Controllers
@@ -24,6 +25,7 @@ namespace eCommerce.Host.Controllers
         }
 
         [HttpPost("add")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Add(CreateCategory category)
         {
             if(!ModelState.IsValid) 
@@ -34,6 +36,7 @@ namespace eCommerce.Host.Controllers
         }
 
         [HttpPut("update")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Update(UpdateCategory category)
         {
             if (!ModelState.IsValid)
@@ -44,6 +47,7 @@ namespace eCommerce.Host.Controllers
         }
 
         [HttpDelete("delete/{id}")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(Guid id)
         {
             var result = await categoryService.DeleteAsync(id);
