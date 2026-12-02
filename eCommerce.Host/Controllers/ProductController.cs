@@ -1,5 +1,6 @@
 ﻿using eCommerce.Application.DTOs.Product;
 using eCommerce.Application.Service.Interface;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace eCommerce.Host.Controllers
@@ -23,6 +24,7 @@ namespace eCommerce.Host.Controllers
         }
 
         [HttpPost("add")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Add(CreateProduct product)
         {
             if (!ModelState.IsValid)
@@ -33,6 +35,7 @@ namespace eCommerce.Host.Controllers
         }
 
         [HttpPut("update")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Update(UpdateProduct product)
         {
             if (!ModelState.IsValid)
@@ -43,6 +46,7 @@ namespace eCommerce.Host.Controllers
         }
 
         [HttpDelete("delete/{id}")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(Guid id)
         {
             var result = await productService.DeleteAsync(id);
