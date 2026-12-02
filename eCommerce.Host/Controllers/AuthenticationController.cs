@@ -24,7 +24,7 @@ namespace eCommerce.Host.Controllers
             return result.Success ? Ok(result) : BadRequest(result);
         }
 
-        [HttpGet("refreshToken/{*refreshToken}")]
+        [HttpGet("refreshToken/{refreshToken}")]
         public async Task<IActionResult> ReviveToken(string refreshToken)
         {
             var result = await authenticationService.ReviveToken(HttpUtility.UrlEncode(refreshToken));
